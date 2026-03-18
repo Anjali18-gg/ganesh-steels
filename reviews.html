@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Reviews - Shri Ganesh Steels</title>
+  <meta name="description" content="Read what our clients say about Shri Ganesh Steels. Leave a review and share your experience.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a class="nav-logo" href="index.html">⚙ Shri Ganesh Steels</a>
+      <div class="nav-links">
+        <a class="nav-button" href="index.html">Home</a>
+        <a class="nav-button" href="about.html">About</a>
+        <a class="nav-button" href="products.html">Products</a>
+        <a class="nav-button" href="contact.html">Contact</a>
+        <a class="nav-button active" href="reviews.html">Reviews</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h1>Client Reviews</h1>
+      <p>What our customers say about us</p>
+    </div>
+
+    <!-- LEAVE A REVIEW FORM -->
+    <div class="form-container">
+      <h3 style="margin-bottom:20px;color:#1a1a2e;font-weight:700;">⭐ Leave a Review</h3>
+      <div id="reviewMessage" class="form-message"></div>
+      <form id="reviewForm" onsubmit="handleReviewSubmit(event)">
+        <div class="form-group">
+          <label for="reviewName">Your Name *</label>
+          <input type="text" id="reviewName" required placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="reviewCompany">Company Name</label>
+          <input type="text" id="reviewCompany" placeholder="Your company (optional)">
+        </div>
+        <div class="form-group">
+          <label for="reviewRating">Rating *</label>
+          <select id="reviewRating" required>
+            <option value="">Select Rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Very Good</option>
+            <option value="3">⭐⭐⭐ Good</option>
+            <option value="2">⭐⭐ Fair</option>
+            <option value="1">⭐ Poor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reviewText">Your Review *</label>
+          <textarea id="reviewText" required placeholder="Share your experience with our products and services..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="reviewSubmitBtn">Submit Review</button>
+      </form>
+    </div>
+
+    <!-- ALL REVIEWS (from DB) -->
+    <h2 style="margin:0 0 22px;color:#1a1a2e;font-size:1.5rem;font-weight:800;">All Client Reviews</h2>
+    <div id="reviewsList" class="testimonials-grid">
+      <div class="no-reviews-message">Loading reviews...</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 Shri Ganesh Steels. All rights reserved. | Premium Steel Products | Nangloi, Delhi</p>
+    <p style="margin-top:8px;"><a href="admin.html">Admin Panel</a></p>
+  </footer>
+
+</div>
+<script src="js/main.js"></script>
+<script>
+  // Load all reviews on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    loadReviews(null, 'reviewsList');
+  });
+</script>
+</body>
+</html>

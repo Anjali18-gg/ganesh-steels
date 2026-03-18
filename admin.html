@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel – Shri Ganesh Steels</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">🔒</div>
+    <div class="login-sub">Shri Ganesh Steels — Admin Panel</div>
+    <input type="password" id="adminPassword" placeholder="Enter admin password" autocomplete="current-password">
+    <button class="login-btn" onclick="doLogin()">Sign In</button>
+    <div id="loginError">❌ Incorrect password. Please try again.</div>
+  </div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="adminApp">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">⚙️ Admin Panel</div>
+      <div class="sidebar-tagline">Shri Ganesh Steels</div>
+    </div>
+    <nav class="sidebar-nav">
+      <button id="navDashboard" class="nav-item active" onclick="switchTab('dashboard',this)"><span class="nav-icon">📊</span> Dashboard</button>
+      <button id="navLeads"     class="nav-item"        onclick="switchTab('leads',this)"><span class="nav-icon">📋</span> All Leads</button>
+      <button id="navReviews"   class="nav-item"        onclick="switchTab('reviews',this)"><span class="nav-icon">⭐</span> Reviews</button>
+    </nav>
+    <div class="sidebar-footer">
+      <a class="site-link" href="index.html" target="_blank">🌐 View Website →</a>
+      <button class="logout-btn" onclick="doLogout()">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="admin-main">
+    <div class="topbar">
+      <span class="topbar-title" id="topbarTitle">Dashboard</span>
+      <span class="topbar-meta"  id="topbarDate"></span>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="panelDashboard" class="tab-panel active">
+      <div class="stats-grid">
+        <div class="stat-card orange"><div class="stat-icon">📋</div><div class="stat-value" id="statLeads">–</div><div class="stat-label">Total Leads</div></div>
+        <div class="stat-card blue">  <div class="stat-icon">🔵</div><div class="stat-value" id="statNew">–</div>  <div class="stat-label">New (Unread)</div></div>
+        <div class="stat-card green"> <div class="stat-icon">⭐</div><div class="stat-value" id="statRevs">–</div> <div class="stat-label">Total Reviews</div></div>
+        <div class="stat-card yellow"><div class="stat-icon">💛</div><div class="stat-value" id="statRating">–</div><div class="stat-label">Avg Rating</div></div>
+      </div>
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h2>🕐 Recent Leads</h2>
+          <button class="primary-btn" onclick="switchTab('leads',document.getElementById('navLeads'))">View All</button>
+        </div>
+        <div id="recentLeads"><p class="empty-msg">Loading...</p></div>
+      </div>
+    </div>
+
+    <!-- Leads -->
+    <div id="panelLeads" class="tab-panel">
+      <div class="section-toolbar">
+        <h2>📋 All Leads &amp; Enquiries</h2>
+        <button class="primary-btn" onclick="exportCSV()">⬇ Export CSV</button>
+      </div>
+      <div class="toolbar">
+        <input type="text" class="search-box" placeholder="🔍 Search by name, email, phone, company..." oninput="searchLeads(this.value)">
+        <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+        <button class="filter-btn" onclick="setFilter('new',this)">🔵 New</button>
+        <button class="filter-btn" onclick="setFilter('contacted',this)">🟡 Contacted</button>
+        <button class="filter-btn" onclick="setFilter('converted',this)">🟢 Converted</button>
+        <button class="filter-btn" onclick="setFilter('closed',this)">⚫ Closed</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name / Email</th><th>Phone</th><th>Company</th>
+              <th>Type</th><th>Message</th><th>Status</th><th>Date</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="leadsBody"><tr><td colspan="8" class="loading-cell">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div id="panelReviews" class="tab-panel">
+      <div class="section-toolbar">
+        <h2>⭐ Customer Reviews</h2>
+        <button class="primary-btn" onclick="loadReviews()">🔄 Refresh</button>
+      </div>
+      <div id="reviewsContainer" class="reviews-grid"><p class="empty-msg">Loading...</p></div>
+    </div>
+  </main>
+</div>
+
+<!-- Lead Detail Modal -->
+<div id="leadModal" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- External Script -->
+<script src="js/admin.js"></script>
+
+</body>
+</html>

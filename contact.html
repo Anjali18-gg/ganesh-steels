@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Shri Ganesh Steels</title>
+  <meta name="description" content="Contact Shri Ganesh Steels for bulk steel orders, product enquiries and custom fabrication in Delhi NCR. Call +91-9811273059.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a class="nav-logo" href="index.html">⚙ Shri Ganesh Steels</a>
+      <div class="nav-links">
+        <a class="nav-button" href="index.html">Home</a>
+        <a class="nav-button" href="about.html">About</a>
+        <a class="nav-button" href="products.html">Products</a>
+        <a class="nav-button active" href="contact.html">Contact</a>
+        <a class="nav-button" href="reviews.html">Reviews</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h1>Contact Us</h1>
+      <p>Send an enquiry or reach us directly</p>
+    </div>
+
+    <!-- ENQUIRY FORM -->
+    <div class="form-container">
+      <div id="formMessage" class="form-message"></div>
+      <form id="enquiryForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" required placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" required placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" required placeholder="+91-XXXXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label for="company">Company Name</label>
+          <input type="text" id="company" placeholder="Your company (optional)">
+        </div>
+        <div class="form-group">
+          <label for="inquiryType">Enquiry Type *</label>
+          <select id="inquiryType" required>
+            <option value="">Select Enquiry Type</option>
+            <option>Product Inquiry</option>
+            <option>Bulk Order</option>
+            <option>Custom Fabrication</option>
+            <option>General Question</option>
+            <option>Feedback</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea id="message" required placeholder="Tell us about your requirements..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Send Enquiry →</button>
+      </form>
+    </div>
+
+    <!-- CONTACT INFO -->
+    <div class="contact-info-box">
+      <h3>Get in Touch Directly</h3>
+      <p><strong>📍 Visit Us:</strong> Nangloi, Delhi</p>
+      <p><strong>📞 Phone:</strong> <a href="tel:+919811273059">+91-9811273059</a></p>
+      <p><strong>📧 Email:</strong> <a href="mailto:parveengarg310@gmail.com">parveengarg310@gmail.com</a></p>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 Shri Ganesh Steels. All rights reserved. | Premium Steel Products | Nangloi, Delhi</p>
+    <p style="margin-top:8px;"><a href="admin.html">Admin Panel</a></p>
+  </footer>
+
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shri Ganesh Steels - Premium Steel Products Delhi</title>
+  <meta name="description" content="Shri Ganesh Steels - Trusted supplier of premium quality TMT bars, steel rods, sheets, and structural steel in Delhi.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a class="nav-logo" href="index.html">⚙ Shri Ganesh Steels</a>
+      <div class="nav-links">
+        <a class="nav-button active" href="index.html">Home</a>
+        <a class="nav-button" href="about.html">About</a>
+        <a class="nav-button" href="products.html">Products</a>
+        <a class="nav-button" href="contact.html">Contact</a>
+        <a class="nav-button" href="reviews.html">Reviews</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-content">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Shri Ganesh Steels</h1>
+        <p class="hero-tagline">Strong Foundations for a Strong Future</p>
+        <p>Trusted supplier of premium-grade steel products for construction and industrial needs. Serving Delhi NCR with quality, reliability, and competitive pricing.</p>
+        <a href="contact.html" class="hero-cta">Get a Free Quote →</a>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <h2 class="section-title">Why Choose Us?</h2>
+    <div class="feature-grid">
+      <div class="feature-card"><div class="feature-icon">🏆</div><h3>Premium Quality</h3><p>We supply only the finest steel products meeting international standards to ensure durability for your projects.</p></div>
+      <div class="feature-card"><div class="feature-icon">💰</div><h3>Fair Pricing</h3><p>Competitive and transparent pricing without compromising on quality. Get the best value for your investment.</p></div>
+      <div class="feature-card"><div class="feature-icon">⚡</div><h3>Timely Delivery</h3><p>We understand the importance of deadlines. Our efficient logistics ensure on-time delivery every time.</p></div>
+      <div class="feature-card"><div class="feature-icon">👥</div><h3>Expert Team</h3><p>Our experienced professionals are dedicated to meeting your specific requirements with personalized service.</p></div>
+      <div class="feature-card"><div class="feature-icon">🤝</div><h3>Long-Term Relationships</h3><p>We believe in building trust and lasting partnerships with builders, contractors, and businesses.</p></div>
+      <div class="feature-card"><div class="feature-icon">📦</div><h3>Bulk Orders Welcome</h3><p>Special rates available for bulk orders. Contact us for customized solutions for your business needs.</p></div>
+    </div>
+
+    <!-- TESTIMONIALS (loaded from DB) -->
+    <h2 class="section-title">What Our Clients Say</h2>
+    <div id="homeTestimonials" class="testimonials-grid">
+      <div class="no-reviews-message" style="grid-column:1/-1;">Loading reviews...</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 Shri Ganesh Steels. All rights reserved. | Premium Steel Products | Nangloi, Delhi</p>
+    <p style="margin-top:8px;"><a href="admin.html">Admin Panel</a></p>
+  </footer>
+
+</div>
+<script src="js/main.js"></script>
+<script>
+  // Load latest 3 reviews into home testimonials on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    loadReviews('homeTestimonials', null);
+  });
+</script>
+</body>
+</html>

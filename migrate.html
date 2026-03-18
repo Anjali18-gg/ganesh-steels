@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Migration – Shri Ganesh Steels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:'Inter',sans-serif;
+      background: linear-gradient(135deg,#0f0f1a 0%,#1a1a2e 50%,#16213e 100%);
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      padding:20px;
+    }
+    .card {
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,140,0,0.25);
+      border-radius:22px; padding:45px 40px;
+      width:100%; max-width:600px;
+      box-shadow:0 30px 70px rgba(0,0,0,0.5);
+    }
+    .logo { font-size:2.5rem; text-align:center; margin-bottom:8px; }
+    h1 { color:#ff8c00; text-align:center; font-size:1.5rem; font-weight:800; margin-bottom:6px; }
+    .subtitle { text-align:center; color:#666; font-size:0.88rem; margin-bottom:30px; }
+
+    .info-box {
+      background:rgba(255,140,0,0.08); border:1px solid rgba(255,140,0,0.2);
+      border-radius:12px; padding:18px 20px; margin-bottom:25px;
+    }
+    .info-box p { color:#ccc; font-size:0.875rem; line-height:1.65; }
+    .info-box strong { color:#ff8c00; }
+
+    #preview {
+      background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+      border-radius:12px; padding:18px 20px; margin-bottom:25px;
+      min-height:80px;
+    }
+    .preview-title { color:#aaa; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:12px; font-weight:600; }
+    .preview-row {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+    .preview-row:last-child { border-bottom:none; }
+    .preview-name { color:#ddd; font-size:0.875rem; font-weight:600; }
+    .preview-info { color:#888; font-size:0.8rem; }
+    .preview-stars { color:#ff8c00; font-size:0.85rem; }
+    .empty-msg { color:#555; font-size:0.875rem; text-align:center; padding:15px 0; }
+
+    .migrate-btn {
+      width:100%; padding:15px;
+      background:linear-gradient(135deg,#ff8c00,#e67e00);
+      border:none; border-radius:10px;
+      color:white; font-size:1rem; font-weight:700;
+      cursor:pointer; font-family:inherit; transition:all 0.3s;
+      box-shadow:0 6px 20px rgba(255,140,0,0.3);
+    }
+    .migrate-btn:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(255,140,0,0.4); }
+    .migrate-btn:disabled { background:#333; box-shadow:none; cursor:not-allowed; transform:none; color:#666; }
+
+    #log {
+      margin-top:20px;
+      background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.07);
+      border-radius:10px; padding:16px; max-height:260px; overflow-y:auto;
+      display:none;
+    }
+    .log-item { padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.82rem; display:flex; gap:10px; align-items:flex-start; }
+    .log-item:last-child { border-bottom:none; }
+    .log-ok   { color:#48c78e; }
+    .log-err  { color:#ff6b6b; }
+    .log-skip { color:#ffd166; }
+    .log-info { color:#63b3ed; }
+    .log-icon { font-size:0.9rem; flex-shrink:0; margin-top:1px; }
+    .log-text { flex:1; line-height:1.5; color:#ccc; }
+
+    #result {
+      margin-top:18px; padding:16px 20px; border-radius:10px;
+      font-size:0.9rem; font-weight:600; text-align:center; display:none;
+    }
+    .result-success { background:rgba(72,199,142,0.12); border:1px solid rgba(72,199,142,0.3); color:#48c78e; }
+    .result-warning { background:rgba(255,209,102,0.12); border:1px solid rgba(255,209,102,0.3); color:#ffd166; }
+
+    .nav-links { display:flex; gap:12px; justify-content:center; margin-top:22px; flex-wrap:wrap; }
+    .nav-link {
+      color:#ff8c00; text-decoration:none; font-size:0.82rem; font-weight:600;
+      padding:8px 16px; border:1px solid rgba(255,140,0,0.25); border-radius:8px;
+      transition:all 0.2s;
+    }
+    .nav-link:hover { background:rgba(255,140,0,0.1); }
+
+    .progress-bar-wrap { background:rgba(255,255,255,0.07); border-radius:10px; height:6px; margin:14px 0; overflow:hidden; display:none; }
+    .progress-bar { height:100%; background:linear-gradient(90deg,#ff8c00,#e67e00); border-radius:10px; width:0%; transition:width 0.3s; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">🔄</div>
+  <h1>Data Migration Tool</h1>
+  <p class="subtitle">Transfer all locally stored data → Google Sheets</p>
+
+  <div class="info-box">
+    <p>This tool scans your browser's <strong>local storage</strong> for any reviews or enquiries saved from the old version of the website, and uploads them to your <strong>Google Sheets database</strong>.</p>
+  </div>
+
+  <div id="preview">
+    <div class="preview-title">📦 Local Data Found</div>
+    <div id="previewContent"><p class="empty-msg">Scanning local storage...</p></div>
+  </div>
+
+  <div class="progress-bar-wrap" id="progressWrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <button class="migrate-btn" id="migrateBtn" onclick="startMigration()" disabled>
+    Scan Complete — Click to Migrate
+  </button>
+
+  <div id="log"></div>
+  <div id="result"></div>
+
+  <div class="nav-links">
+    <a href="canva.html" class="nav-link">🌐 Website</a>
+    <a href="admin.html" class="nav-link">⚙️ Admin Panel</a>
+  </div>
+
+  <!-- Seed default reviews -->
+  <div style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.07);">
+    <p style="color:#888;font-size:0.82rem;text-align:center;margin-bottom:14px;">Or seed the 3 original site reviews into the database:</p>
+    <button class="migrate-btn" id="seedBtn" onclick="seedDefaultReviews()" style="background:linear-gradient(135deg,#1a1a2e,#0f3460);box-shadow:none;border:1px solid rgba(99,179,237,0.3);">
+      📌 Push 3 Original Reviews to Database
+    </button>
+    <div id="seedLog" style="margin-top:14px;max-height:160px;overflow-y:auto;display:none;"></div>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyWx1T7GgEiz1YBjkr6WkFWQwNfTzpKGPjMD3X2fLeXCwfJzdw59F3vRK5wTZ0Cr3U/exec";
+
+  let localReviews = [];
+  let localLeads   = [];
+
+  // ---- Scan localStorage on load ----
+  window.addEventListener('DOMContentLoaded', () => {
+    scanLocalStorage();
+  });
+
+  function scanLocalStorage() {
+    const previewContent = document.getElementById('previewContent');
+    const btn = document.getElementById('migrateBtn');
+
+    // Look for reviews under all known keys
+    const reviewKeys = ['shriGaneshReviews', 'ganeshReviews', 'reviews'];
+    const leadKeys   = ['ganeshLeads', 'shriGaneshLeads', 'leads', 'enquiries'];
+
+    reviewKeys.forEach(key => {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) localReviews.push(...parsed);
+        }
+      } catch(e) {}
+    });
+
+    leadKeys.forEach(key => {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) localLeads.push(...parsed);
+        }
+      } catch(e) {}
+    });
+
+    // De-duplicate by id
+    localReviews = dedup(localReviews);
+    localLeads   = dedup(localLeads);
+
+    const total = localReviews.length + localLeads.length;
+
+    if (total === 0) {
+      previewContent.innerHTML = `
+        <p class="empty-msg">✅ No local data found.<br><span style="color:#555;font-size:0.8rem;">Your browser has no locally stored reviews or leads.</span></p>
+      `;
+      btn.textContent = 'No Local Data to Migrate';
+      btn.disabled = true;
+      return;
+    }
+
+    let html = '';
+    if (localReviews.length > 0) {
+      html += `<div style="color:#ff8c00;font-size:0.78rem;font-weight:600;margin-bottom:8px;">⭐ REVIEWS (${localReviews.length})</div>`;
+      html += localReviews.map(r => `
+        <div class="preview-row">
+          <div>
+            <span class="preview-name">${r.name || 'Unknown'}</span>
+            ${r.company ? `<span style="color:#666"> – ${r.company}</span>` : ''}
+          </div>
+          <div style="text-align:right">
+            <span class="preview-stars">${'⭐'.repeat(parseInt(r.rating)||0)}</span>
+            <div class="preview-info">${r.date || ''}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    if (localLeads.length > 0) {
+      html += `<div style="color:#63b3ed;font-size:0.78rem;font-weight:600;margin:14px 0 8px;">📋 LEADS (${localLeads.length})</div>`;
+      html += localLeads.map(l => `
+        <div class="preview-row">
+          <div>
+            <span class="preview-name">${l.name || 'Unknown'}</span>
+            ${l.company ? `<span style="color:#666"> – ${l.company}</span>` : ''}
+          </div>
+          <div style="text-align:right">
+            <span style="color:#ff8c00;font-size:0.78rem">${l.inquiry_type || l.inquiryType || '–'}</span>
+            <div class="preview-info">${l.email || ''}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    previewContent.innerHTML = html;
+    btn.disabled = false;
+    btn.textContent = `🚀 Migrate ${total} Record${total > 1 ? 's' : ''} to Google Sheets`;
+  }
+
+  function dedup(arr) {
+    const seen = new Set();
+    return arr.filter(item => {
+      const key = item.id || JSON.stringify(item);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  // ---- Migration ----
+  async function startMigration() {
+    const btn     = document.getElementById('migrateBtn');
+    const logEl   = document.getElementById('log');
+    const resultEl= document.getElementById('result');
+    const progWrap= document.getElementById('progressWrap');
+    const progBar = document.getElementById('progressBar');
+
+    btn.disabled = true;
+    btn.textContent = 'Migrating...';
+    logEl.style.display = 'block';
+    progWrap.style.display = 'block';
+    logEl.innerHTML = '';
+    resultEl.style.display = 'none';
+
+    const total = localReviews.length + localLeads.length;
+    let done = 0, success = 0, failed = 0;
+
+    function updateProgress() {
+      done++;
+      progBar.style.width = Math.round((done / total) * 100) + '%';
+    }
+
+    function addLog(icon, cssClass, text) {
+      logEl.innerHTML += `<div class="log-item"><span class="log-icon">${icon}</span><span class="log-text ${cssClass}">${text}</span></div>`;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    // Migrate reviews
+    if (localReviews.length > 0) {
+      addLog('ℹ️', 'log-info', `Migrating ${localReviews.length} review(s)...`);
+      for (const r of localReviews) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              type:    'review',
+              name:    r.name    || 'Unknown',
+              company: r.company || '',
+              rating:  parseInt(r.rating) || 5,
+              text:    r.text    || r.review || r.message || '',
+            })
+          });
+          addLog('✅', 'log-ok', `Review migrated: <strong>${r.name}</strong> ${'⭐'.repeat(parseInt(r.rating)||0)}`);
+          success++;
+        } catch(e) {
+          addLog('❌', 'log-err', `Failed: ${r.name} — ${e.message}`);
+          failed++;
+        }
+        updateProgress();
+        await sleep(400); // throttle to avoid rate limits
+      }
+    }
+
+    // Migrate leads
+    if (localLeads.length > 0) {
+      addLog('ℹ️', 'log-info', `Migrating ${localLeads.length} lead(s)...`);
+      for (const l of localLeads) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              type:         'lead',
+              name:         l.name         || 'Unknown',
+              email:        l.email        || '',
+              phone:        l.phone        || '',
+              company:      l.company      || '',
+              inquiry_type: l.inquiry_type || l.inquiryType || 'General',
+              message:      l.message      || '',
+            })
+          });
+          addLog('✅', 'log-ok', `Lead migrated: <strong>${l.name}</strong> – ${l.email || l.phone}`);
+          success++;
+        } catch(e) {
+          addLog('❌', 'log-err', `Failed: ${l.name} — ${e.message}`);
+          failed++;
+        }
+        updateProgress();
+        await sleep(400);
+      }
+    }
+
+    progBar.style.width = '100%';
+
+    // Final result
+    if (failed === 0) {
+      addLog('🎉', 'log-ok', `All ${success} record(s) migrated successfully!`);
+      resultEl.innerHTML = `🎉 Migration complete! ${success} record(s) transferred to Google Sheets.`;
+      resultEl.className = 'result-success';
+
+      // Clear localStorage so data isn't duplicated on re-run
+      ['shriGaneshReviews','ganeshReviews','reviews','ganeshLeads','shriGaneshLeads','leads','enquiries']
+        .forEach(k => localStorage.removeItem(k));
+      addLog('🗑️', 'log-skip', 'Local storage cleared to prevent future duplicates.');
+    } else {
+      resultEl.innerHTML = `⚠️ Migration finished: ${success} succeeded, ${failed} failed. Check the log above.`;
+      resultEl.className = 'result-warning';
+    }
+    resultEl.style.display = 'block';
+    btn.textContent = 'Migration Complete';
+  }
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  // ---- Seed the 3 original hardcoded reviews ----
+  const DEFAULT_REVIEWS = [
+    { name:'Khushi Power Control', company:'Client', rating:5, text:'Excellent quality steel products with reliable delivery. The team at Ganesh Steels goes above and beyond to meet our project requirements. Highly recommended!' },
+    { name:'Alol Instruments',     company:'Client', rating:5, text:"Fast delivery and consistent quality. We've been partnering with Ganesh Steels for years now, and they never disappoint. Great customer service!" },
+    { name:'Jai Mata Electricals', company:'Client', rating:5, text:'Professional team and excellent after-sales support. The steel quality is outstanding, and their prices are very competitive. Definitely our go-to supplier!' }
+  ];
+
+  async function seedDefaultReviews() {
+    const btn = document.getElementById('seedBtn');
+    const log = document.getElementById('seedLog');
+    btn.disabled = true;
+    btn.textContent = 'Pushing to database...';
+    log.style.display = 'block';
+    log.innerHTML = '';
+
+    let ok = 0;
+    for (const r of DEFAULT_REVIEWS) {
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ type:'review', name:r.name, company:r.company, rating:r.rating, text:r.text })
+        });
+        log.innerHTML += `<div class="log-item"><span class="log-icon">✅</span><span class="log-text log-ok">Saved: <strong>${r.name}</strong> ${'⭐'.repeat(r.rating)}</span></div>`;
+        ok++;
+      } catch(e) {
+        log.innerHTML += `<div class="log-item"><span class="log-icon">❌</span><span class="log-text log-err">Failed: ${r.name}</span></div>`;
+      }
+      await sleep(500);
+    }
+    log.innerHTML += `<div class="log-item"><span class="log-icon">${ok===3?'🎉':'⚠️'}</span><span class="log-text ${ok===3?'log-ok':'log-skip'}">${ok} of 3 reviews pushed to Google Sheets!</span></div>`;
+    btn.textContent = ok === 3 ? '✅ Done! All 3 Reviews in Database' : '⚠️ Partially Done — Check Log';
+  }
+</script>
+</body>
+</html>
